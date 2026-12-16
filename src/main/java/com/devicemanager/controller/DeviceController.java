@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/devices")
@@ -20,8 +21,19 @@ public class DeviceController {
     private final DeviceService service;
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public DeviceResponse create(@Valid @RequestBody DeviceRequest request) {
-        return service.createDevice(request);
+    public ResponseEntity<DeviceResponse> create(@Valid @RequestBody DeviceRequest request) {
+        DeviceResponse response = service.createDevice(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<DeviceResponse> getDeviceById(@PathVariable Long id){
+        DeviceResponse response = service.getDeviceById(id);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<DeviceResponse>> getAll(){
+        List<DeviceResponse> response = service.getAllDevice();
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

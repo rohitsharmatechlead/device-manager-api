@@ -7,7 +7,7 @@ import java.time.Instant;
 
 public record DeviceResponse(Long id, String name, String brand, DeviceState state, Instant creationTime) {
 
-    public static DeviceResponse from(Device device) {
+    public static DeviceResponse mapResponse(Device device) {
         return new DeviceResponse(
                 device.getId(),
                 device.getName(),

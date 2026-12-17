@@ -28,27 +28,28 @@ public class DeviceController {
         DeviceResponse response = service.createDevice(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
     @GetMapping("/{id}")
-    public ResponseEntity<DeviceResponse> getDeviceById(@PathVariable Long id){
+    public ResponseEntity<DeviceResponse> getDeviceById(@PathVariable Long id) {
         DeviceResponse response = service.getDeviceById(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @GetMapping
-    public ResponseEntity<List<DeviceResponse>> getAll(){
+    public ResponseEntity<List<DeviceResponse>> getAll() {
         List<DeviceResponse> response = service.getAllDevice();
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @GetMapping("brand/{brand}")
-    public ResponseEntity<List<DeviceResponse>> getDeviceByBrand(@PathVariable @NotBlank String brand){
+    public ResponseEntity<List<DeviceResponse>> getDeviceByBrand(@PathVariable @NotBlank String brand) {
         List<DeviceResponse> responses = service.getDeviceByBrand(brand);
         return ResponseEntity.status(HttpStatus.OK).body(responses);
     }
 
     @GetMapping("state/{state}")
-    public ResponseEntity<List<DeviceResponse>> getDeviceByState(@PathVariable @NotBlank String state){
-        String searchedStr =  state.trim().toUpperCase().replace("-",
+    public ResponseEntity<List<DeviceResponse>> getDeviceByState(@PathVariable @NotBlank String state) {
+        String searchedStr = state.trim().toUpperCase().replace("-",
                 "_");
         List<DeviceState> matches = Arrays.stream(DeviceState.values())
                 .filter(s -> s.name().equals(searchedStr))
@@ -73,7 +74,7 @@ public class DeviceController {
     }
 
     @DeleteMapping("/{id}")
-    ResponseEntity<String> deleteDevice(@PathVariable Long id){
+    ResponseEntity<String> deleteDevice(@PathVariable Long id) {
         service.deleteDevice(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }

@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -29,34 +30,31 @@ public class DeviceServiceImpl implements DeviceService {
         log.info("Inside method createDevice");
         DeviceState state = request.state() != null ? request.state() : DeviceState.AVAILABLE;
         Device device = repository.save(new Device(request.name(), request.brand(), state));
-        log.info("Device Created with id={} brand={} state={}", device.getId(), device.getBrand(), device.getState() );
+        log.info("Device Created with id={} brand={} state={}", device.getId(), device.getBrand(), device.getState());
         return DeviceResponse.mapResponse(device);
     }
 
     @Override
     public DeviceResponse getDeviceById(Long id) {
-        log.debug("Search device for id={}" , id);
-        return repository.findById(id).map(DeviceResponse::mapResponse)
-                .orElseThrow(() -> new DeviceNotFoundException(id));
+        log.debug("Search device for id={}", id);
+        return repository.findById(id).map(DeviceResponse::mapResponse).orElseThrow(() -> new DeviceNotFoundException(id));
     }
 
     @Override
     public List<DeviceResponse> getAllDevice() {
         log.debug("Inside method getAllDevice");
-        return repository.findAll(Sort.by("id")).stream()
-                .map(DeviceResponse::mapResponse)
-                .toList();
+        return repository.findAll().stream().map(DeviceResponse::mapResponse).toList();
     }
 
     @Override
     public List<DeviceResponse> getDeviceByBrand(String brand) {
-        log.debug("Search device for brand={}" , brand);
+        log.debug("Search device for brand={}", brand);
         return repository.findDeviceByBrandIgnoreCase(brand.trim()).stream().map(DeviceResponse::mapResponse).toList();
     }
 
     @Override
     public List<DeviceResponse> getDeviceByState(DeviceState state) {
-        log.debug("Search device with state={}" , state);
+        log.debug("Search device with state={}", state);
         return repository.findDeviceByState(state).stream().map(DeviceResponse::mapResponse).toList();
     }
 

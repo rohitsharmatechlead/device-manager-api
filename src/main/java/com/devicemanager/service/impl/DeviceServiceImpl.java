@@ -41,4 +41,14 @@ public class DeviceServiceImpl implements DeviceService {
                 .map(DeviceResponse::mapResponse)
                 .toList();
     }
+
+    @Override
+    public List<DeviceResponse> getDeviceByBrand(String brand) {
+        return repository.findDeviceByBrandIgnoreCase(brand.trim()).stream().map(DeviceResponse::mapResponse).toList();
+    }
+
+    @Override
+    public List<DeviceResponse> getDeviceByState(DeviceState state) {
+        return repository.findDeviceByState(state).stream().map(DeviceResponse::mapResponse).toList();
+    }
 }

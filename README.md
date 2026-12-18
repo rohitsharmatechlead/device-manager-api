@@ -77,7 +77,7 @@ src/main/java/com/devicemanager
 - **Delete a Device Method: DELETE Path: /api/v1/devices/{id}**
     - API deletes a device based on the id passed in the path.
     - Device can only be deleted if state is not IN_USE.
-    - 409 status will be returned if user tries deleted IN_USE device.
+    - 409 status will be returned if client tries deleting IN_USE device.
 
 ## Repository and Docker Configuration
 The below repository shall be cloned:

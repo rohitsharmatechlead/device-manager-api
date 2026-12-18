@@ -66,7 +66,7 @@ public class DeviceController {
     @GetMapping("/state/{state}")
     @Operation(summary = "Search a Device by its State")
     @ApiResponse(responseCode = "200", description = "Search by State successful")
-    @ApiResponse(responseCode = "404", description = "State is passed as Blank")
+    @ApiResponse(responseCode = "400", description = "State is passed as Blank")
     public ResponseEntity<List<DeviceResponse>> getDeviceByState(@PathVariable @NotBlank String state) {
         String searchedStr = state.trim().toUpperCase().replace("-",
                 "_");

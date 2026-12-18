@@ -7,15 +7,15 @@ The API is built using:
  - PostgreSQL
 
 ## Table of Contents
- - Project Structure
- - Domain Rules
- - Endpoints 
- - Repository and Docker Configuration
- - Sample Requests (Docker)
- - Design Decisions
- - Tests
- - Documentation
- - Limitations and Future Enhancements
+- [Project Structure](#project-structure)
+- [Domain Rules](#domain-rules)
+- [Endpoints](#endpoints)
+- [Repository and Docker Configuration](#repository-and-docker-configuration)
+- [Sample Requests (Docker)](#sample-requests-docker)
+- [Design Decisions](#design-decisions)
+- [Tests](#tests)
+- [Documentation](#documentation)
+- [Limitations and Future Enhancements](#limitations-and-future-enhancements)
 
 ## Project Structure
 Refer to the project structure below for understanding all the packages.
@@ -25,7 +25,7 @@ src/main/java/com/devicemanager
 ├── service      Contains service interface and its implementation
 ├── repository   JPA repository
 ├── domain       Device entity as per the shared structure
-├── types        DeviceState is an enum which has possible values for a state (**Possible values AVAILABLE, IN_USE, INACTIVE**)
+├── types        DeviceState is an enum which has possible values for a state (Possible values AVAILABLE, IN_USE, INACTIVE)
 ├── dto          request and response records
 ├── exception    exception handlers
 └── config       Config file for documentation
@@ -77,6 +77,7 @@ src/main/java/com/devicemanager
 - **Delete a Device Method: DELETE Path: /api/v1/devices/{id}**
     - API deletes a device based on the id passed in the path.
     - Device can only be deleted if state is not IN_USE.
+    - 409 status will be returned if user tries deleted IN_USE device.
 
 ## Repository and Docker Configuration
 The below repository shall be cloned:

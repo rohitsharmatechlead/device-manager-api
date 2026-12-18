@@ -10,7 +10,6 @@ import com.devicemanager.service.DeviceService;
 import com.devicemanager.types.DeviceState;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,7 +28,7 @@ public class DeviceServiceImpl implements DeviceService {
     public DeviceResponse createDevice(DeviceRequest request) {
         log.info("Inside method createDevice");
         DeviceState state = request.state() != null ? request.state() : DeviceState.AVAILABLE;
-        Device device = repository.save(new Device(request.name(), request.brand(), state));
+        Device device = repository.save(new Device(request.name().trim(), request.brand().trim(), state));
         log.info("Device Created with id={} brand={} state={}", device.getId(), device.getBrand(), device.getState());
         return DeviceResponse.mapResponse(device);
     }
@@ -62,7 +61,7 @@ public class DeviceServiceImpl implements DeviceService {
     @Transactional
     public DeviceResponse updateDevice(Long id, DeviceRequest request) {
         Device device = findDeviceForUpdate(id);
-        device.update(request.name(), request.brand(), request.state());
+        device.update(request.name().trim(), request.brand().trim(), request.state());
         log.info("Device updated for id={}", id);
         return DeviceResponse.mapResponse(device);
     }
@@ -75,9 +74,13 @@ public class DeviceServiceImpl implements DeviceService {
     @Transactional
     public DeviceResponse patchDevice(Long id, DevicePatchRequest request) {
         Device device = findDeviceForUpdate(id);
-        device.update(request.name(), request.brand(), request.state());
+        device.update(trimIfNotNull(request.name()), trimIfNotNull(request.brand()), request.state());
         log.info("Device partially updated for id={}", id);
         return DeviceResponse.mapResponse(device);
+    }
+
+    private String trimIfNotNull(String val) {
+        return val == null ? null : val.trim();
     }
 
     @Override

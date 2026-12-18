@@ -3,8 +3,6 @@ package com.devicemanager.domain;
 import com.devicemanager.exception.DeviceInUseStateException;
 import com.devicemanager.types.DeviceState;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
